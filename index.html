@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Do you love me Christabel? 🥺</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      color: white;
+      text-align: center;
+      background: linear-gradient(-45deg, #ff4d6d, #3f2b96, #1b1b2f, #ff6a00);
+      background-size: 400% 400%;
+      animation: gradientBG 10s ease infinite;
+      overflow-y: auto;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .container {
+      margin-top: 50px;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      margin-bottom: 20px;
+    }
+
+    .anime {
+      width: 200px;
+      margin-bottom: 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px rgba(255,255,255,0.5);
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 30px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .yes {
+      background: #4CAF50;
+      color: white;
+    }
+
+    .no {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .message {
+      margin-top: 20px;
+      font-size: 1.4em;
+      font-weight: bold;
+    }
+
+    .letter {
+      margin: 40px auto;
+      max-width: 700px;
+      background: rgba(0,0,0,0.5);
+      padding: 20px;
+      border-radius: 15px;
+      line-height: 1.6;
+      font-size: 1.2em;
+      display: none;
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="https://files.catbox.moe/vugzfb.jpeg" alt="anime" class="besties">
+    <h1>Do you love me Christabel? 🥺</h1>
+    <div class="buttons">
+      <button class="yes" onclick="yesClicked()">Yes 💖</button>
+      <button class="no" onclick="noClicked()">No 😭</button>
+    </div>
+    <div class="message" id="message"></div>
+  </div>
+
+  <div class="letter" id="letter">
+    <h2>💌 My Letter to You, Christabel 💌</h2>
+    <p>
+      From the very first moment, you’ve been more than just a friend to me —
+      you’ve been my safe space, my laughter, and my comfort.
+      Sometimes words fall short, but I hope this little note makes you smile. 💖
+    </p>
+    <p>
+      Christabel, you’re amazing in ways you don’t even notice.  
+      Your kindness, your energy, and the way you make life brighter without even trying…
+      it all inspires me. 🌸
+    </p>
+    <p>
+      No matter how many times you tease me, argue with me, or say *No* 🥺😂,
+      I’ll still be here, thankful that you’re in my life.  
+      And if you ever doubt it for a second, remember this —  
+      You are truly loved and valued, always. 💕
+    </p>
+    <p style="text-align:center; font-size:1.4em;">✨ Forever your bestie ✨</p>
+  </div>
+
+  <script>
+    let noCount = 0;
+    let letterShown = false;
+
+    function noClicked() {
+      const msg = document.getElementById("message");
+      const yesBtn = document.querySelector(".yes");
+      noCount++;
+      if (noCount === 1) {
+        msg.innerText = "Aww c'mon frr? 🥺😭😭";
+      } else if (noCount === 2) {
+        msg.innerText = "You’re breaking my heart 💔";
+      } else if (noCount === 3) {
+        msg.innerText = "Christabel pls 😢";
+      } else {
+        msg.innerText = "Okay fine... I’ll just cry forever 😭😭😭";
+      }
+      yesBtn.style.transform = `scale(${1 + noCount * 0.2})`;
+    }
+
+    function yesClicked() {
+      const msg = document.getElementById("message");
+      const letter = document.getElementById("letter");
+      msg.innerText = "Yayyy 💖💖 I knew it! You’re the best, Christabel 😍✨";
+      if (!letterShown) {
+        letter.style.display = "block";
+        letter.scrollIntoView({ behavior: "smooth" });
+        letterShown = true;
+      }
+    }
+  </script>
+</body>
+</html>
